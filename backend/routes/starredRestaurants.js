@@ -48,7 +48,36 @@ router.get("/", (req, res) => {
 /**
  * Feature 7: Getting a specific starred restaurant.
  */
+router.get("/:id", (req, res) => {
+  const { id } = req.params;
 
+  // Find a specific starred restaurant.
+  const starredRestaurant = STARRED_RESTAURANTS.find(
+    (starRestaurant) => starRestaurant.id === id);
+
+  // If the starred restaurant doesn't exist, let the client know.
+  if (!starredRestaurant) {
+    res.sendStatus(404);
+    return;
+  }
+
+  // Find the restaurant with the matching id.
+  const restaurant = ALL_RESTAURANTS.find(
+    (restaurant) => restaurant.id === starredRestaurant.restaurantId
+  );
+
+  // If the restaurant doesn't exist, let the client know.
+  if (!restaurant) {
+    res.sendStatus(404);
+    return;
+  }
+
+  res.json({
+    comment: starredRestaurant.comment,
+    id: starredRestaurant.id,
+    name: restaurant.name,
+  })
+});
 
 
 
