@@ -56,7 +56,8 @@ export const starRestaurant = async (id) => {
     },
   });
 
-  const newStarredRestaurant = await response.json();
+  // Error responses (404, 409) carry plain text, not JSON.
+  const newStarredRestaurant = response.ok ? await response.json() : null;
 
   return { status: response.status, data: newStarredRestaurant };
 };
