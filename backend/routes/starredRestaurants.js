@@ -119,7 +119,7 @@ router.post("/", (req, res) => {
 
   // Add the new restaurant to the list of restaurants.
   STARRED_RESTAURANTS.push(newStarredRestaurant);
-    
+
   res.status(201).json({
     id: newStarredRestaurant.id,
     name: restaurant.name,
@@ -130,7 +130,23 @@ router.post("/", (req, res) => {
 /**
  * Feature 9: Deleting from your list of starred restaurants.
  */
+router.delete("/:id", (req, res) => {
+  const { id } = req.params;
 
+  const newListOfStarredRestaurants = STARRED_RESTAURANTS.filter(
+    (starredRestaurant) => starredRestaurant.id !== id
+  );
+
+  // The user tried to delete a restaurant that doesn't exist.
+  if (STARRED_RESTAURANTS.length === newListOfStarredRestaurants.length) {
+    res.sendStatus(404);
+    return;
+  }
+
+  STARRED_RESTAURANTS = newListOfStarredRestaurants;
+
+  res.sendStatus(204);
+});
 
 /**
  * Feature 10: Updating your comment of a starred restaurant.
