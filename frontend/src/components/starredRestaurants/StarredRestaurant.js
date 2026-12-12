@@ -29,6 +29,10 @@ const StarredRestaurant = ({
         )}
       <button className='edit-btn'
         onClick={() => {
+          if (isEditing) {
+            // Cancel: discard unsaved changes and restore the saved comment.
+            setComment(restaurant.comment);
+          }
           setIsEditing((previousState) => !previousState)
         }}
       >
