@@ -6,7 +6,7 @@ const router = express.Router();
  * A list of all restaurants that exist.
  * In a "real" application, this data would be maintained in a database.
  */
-let ALL_RESTAURANTS = [
+const ALL_RESTAURANTS = [
   { id: "0b65fe74-03a9-4b37-ab09-1c8d23189273", name: "Taco Express" },
   { id: "869c848c-7a58-4ed6-ab88-72ee2e8e677c", name: "Pho Vinason" },
   { id: "213ca4a4-97ce-4783-917b-f94ef8315778", name: "Rondo Japanese" },
@@ -67,17 +67,17 @@ router.post("/", (req, res) => {
 router.delete("/:id", (req, res) => {
   const { id } = req.params;
 
-  const newListOfRestaurants = ALL_RESTAURANTS.filter(
-    (restaurant) => restaurant.id !== id
-  );
+  const index = ALL_RESTAURANTS.findIndex((restaurant) => restaurant.id === id);
 
   // The user tried to delete a restaurant that doesn't exist.
-  if (ALL_RESTAURANTS.length === newListOfRestaurants.length) {
+  if (index === -1) {
     res.sendStatus(404);
     return;
   }
 
-  ALL_RESTAURANTS = newListOfRestaurants;
+  // Mutate the array in place: starredRestaurants.js holds a reference to this
+  // same array, so reassigning ALL_RESTAURANTS would leave it with a stale copy.
+  ALL_RESTAURANTS.splice(index, 1);
 
   res.sendStatus(200);
 });
