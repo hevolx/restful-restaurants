@@ -116,6 +116,41 @@ router.post("/", (req, res) => {
     restaurantId: id,
   };
 
+  // Find the restaurant with the matching id.
+  const restaurant = ALL_RESTAURANTS.find(
+    (restaurant) => restaurant.id === id
+  );
+
+  // If the restaurant doesn't exist, let the client know.
+  if (!restaurant) {
+    res.sendStatus(404);
+    return;
+  }
+  
+  const starredRestaurant = STARRED_RESTAURANTS.find(
+    (starRestaurant) => starRestaurant.restaurantId === restaurant.id);
+
+  if (starredRestaurant) {
+    res.sendStatus(409);
+    return;
+  }
+
+  // Generate a unique ID for the new starred restaurant.
+  const newId = uuidv4();
+  const newStarredRestaurant = {
+    id: newId,
+    restaurantId: id,
+  };
+
+
+  // Add the new restaurant to the list of restaurants.
+  STARRED_RESTAURANTS.push(newStarredRestaurant);
+    
+  res.status(201).json({
+    id: newStarredRestaurant.id,
+    name: restaurant.name,
+  })
+});
 
   // Add the new restaurant to the list of restaurants.
   STARRED_RESTAURANTS.push(newStarredRestaurant);
